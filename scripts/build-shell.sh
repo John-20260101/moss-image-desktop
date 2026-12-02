@@ -18,6 +18,10 @@ P=MOSS-Image-Cai.app/Contents/Info.plist
 plutil -insert CFBundleIdentifier -string com.moss.image.launcher "$P" 2>/dev/null || true
 plutil -insert CFBundleDisplayName -string MOSS-Image-Cai "$P" 2>/dev/null || true
 plutil -insert CFBundleShortVersionString -string "$VERSION" "$P" 2>/dev/null || true
+# 关键：去掉 osacompile 生成的 CFBundleIconName，否则 Assets.car 里的默认图标会盖过 applet.icns
+plutil -remove CFBundleIconName "$P" 2>/dev/null || true
+plutil -replace CFBundleIconFile -string "applet.icns" "$P"
+rm -f "MOSS-Image-Cai.app/Contents/Resources/Assets.car"
 
 codesign --force --deep -s - MOSS-Image-Cai.app
 
